@@ -15,6 +15,7 @@ class Product(models.Model):
     rom = models.PositiveIntegerField(default=1)
     batery = models.PositiveIntegerField(default=0)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, null=True, blank=True)
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     def __str__(self):
         return f'{self.name} {self.ram}/{self.rom}'

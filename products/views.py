@@ -6,6 +6,8 @@ def index(request):
     return render(request, 'products/index.html', {'title': 'Главная'})
 
 def products(request):
+    # import debugpy
+    # debugpy.breakpoint()
     title = 'Каталог'
     products = Product.objects.all()
     categories = Category.objects.all()
