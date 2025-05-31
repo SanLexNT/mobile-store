@@ -1,7 +1,8 @@
 from django.shortcuts import render, HttpResponseRedirect
 from django.urls import reverse
 from django.contrib import auth, messages
-from .forms import UserLoginForm, UserRegistrationForm, UserProfileForm 
+from .forms import UserLoginForm, UserRegistrationForm, UserProfileForm
+from products.models import Basket
 
 # Create your views here.
 def login(request):
@@ -48,7 +49,8 @@ def profile(request):
         form = UserProfileForm(instance=request.user)
     context = {
         'title': 'Личный кабинет',
-        'form': form
+        'form': form,
+        'baskets': Basket.objects.filter(user=request.user)
     }
     return render(request, 'users/profile.html', context)
 
