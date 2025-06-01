@@ -6,10 +6,10 @@ from .models import Category, Product, Basket
 def index(request):
     return render(request, 'products/index.html', {'title': 'Главная'})
 
-def products(request):
+def products(request, category_id=None):
     title = 'Каталог'
-    products = Product.objects.all()
     categories = Category.objects.all()
+    products = Product.objects.all() if not category_id else Product.objects.filter(category_id=category_id)
     context = {
         'title': title,
         'products': products,
