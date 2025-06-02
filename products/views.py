@@ -1,18 +1,22 @@
 from django.shortcuts import render, HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from .models import Category, Product, Basket
 
 # Create your views here.
 def index(request):
     return render(request, 'products/index.html', {'title': 'Главная'})
 
-def products(request, category_id=None):
+def products(request, category_id=None, page_number=1):
     title = 'Каталог'
     categories = Category.objects.all()
     products = Product.objects.all() if not category_id else Product.objects.filter(category_id=category_id)
+    per_page = 3
+    paginator = Paginator(products, per_page)
+    product_paginator = paginator.page(page_number)
     context = {
         'title': title,
-        'products': products,
+        'products': product_paginator,
         'categories': categories
     }
     return render(request, 'products/products.html', context)
