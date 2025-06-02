@@ -1,11 +1,17 @@
 from django.shortcuts import render, HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.views.generic.base import TemplateView
 from .models import Category, Product, Basket
 
-# Create your views here.
-def index(request):
-    return render(request, 'products/index.html', {'title': 'Главная'})
+class IndexView(TemplateView):
+    template_name = 'products/index.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Главная'
+        return context
+
 
 def products(request, category_id=None, page_number=1):
     title = 'Каталог'
