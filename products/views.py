@@ -2,6 +2,7 @@ from django.shortcuts import render, HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.views.generic.base import TemplateView
+from django.views.generic.list import ListView
 from .models import Category, Product, Basket
 
 class IndexView(TemplateView):
@@ -13,19 +14,36 @@ class IndexView(TemplateView):
         return context
 
 
-def products(request, category_id=None, page_number=1):
-    title = 'Каталог'
-    categories = Category.objects.all()
-    products = Product.objects.all() if not category_id else Product.objects.filter(category_id=category_id)
-    per_page = 3
-    paginator = Paginator(products, per_page)
-    product_paginator = paginator.page(page_number)
-    context = {
-        'title': title,
-        'products': product_paginator,
-        'categories': categories
-    }
-    return render(request, 'products/products.html', context)
+class ProductListView(ListView):
+    model = Product
+    template_name = 'products/products.html'
+    paginate_by = 3
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Каталог'
+        context['categories'] = Category.objects.all()
+        return context
+    
+    def get_queryset(self):
+        queryset = super(ProductListView, self).get_queryset()
+        category_id = self.kwargs.get('category_id')
+        return queryset.filter(category_id=category_id) if category_id else queryset
+    
+
+# def products(request, category_id=None, page_number=1):
+#     title = 'Каталог'
+#     categories = Category.objects.all()
+#     products = Product.objects.all() if not category_id else Product.objects.filter(category_id=category_id)
+#     per_page = 3
+#     paginator = Paginator(products, per_page)
+#     product_paginator = paginator.page(page_number)
+#     context = {
+#         'title': title,
+#         'products': product_paginator,
+#         'categories': categories
+#     }
+#     return render(request, 'products/products.html', context)
 
 @login_required
 def basket_add(request, product_id):
