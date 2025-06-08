@@ -4,10 +4,11 @@ from django.contrib import auth
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
+from django.views.generic.base import TemplateView
 from django.views.generic.edit import CreateView, UpdateView
 from common.views import TitleMixin
 from .forms import UserLoginForm, UserRegistrationForm, UserProfileForm
-from .models import User
+from .models import User, EmailVerification
 from products.models import Basket
 
 class UserLoginView(TitleMixin, LoginView):
@@ -40,6 +41,22 @@ class UserProfileView(TitleMixin, UpdateView):
         return reverse_lazy('users:profile', args=(self.object.id,))
     
 
+class EmailVerificationView(TitleMixin, TemplateView):
+    title = 'Верификация'
+    template_name = 'users/email_verification.html'
+
+    def get(self, request, *args, **kwargs):
+        code = kwargs['code']
+        user = User.objects.get(email=kwargs['email'])
+        email_verifications = EmailVerification.objects.filter(code=code, user=user)
+        if email_verifications.exists() and not email_verifications.last().is_expired():
+            user.is_verified = True
+            user.save()
+            return super().get(request, *args, **kwargs)
+        else:
+            return HttpResponseRedirect(reverse('index'))
+        
+    
 @login_required
 def logout(request):
     auth.logout(request)

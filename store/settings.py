@@ -28,6 +28,7 @@ SECRET_KEY = 'django-insecure-2^@mu^e@rzyhn1fw*1m_pgvom+mk#-2@ems#2p!43%u=nng5i)
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
+DOMAIN_NAME = 'http://127.0.0.1:8000'
 
 
 # Application definition
@@ -136,3 +137,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'users.User'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDICRECT_URL = '/'
+
+# Sending Emails
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
