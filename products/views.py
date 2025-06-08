@@ -31,20 +31,6 @@ class ProductListView(ListView):
         return queryset.filter(category_id=category_id) if category_id else queryset
     
 
-# def products(request, category_id=None, page_number=1):
-#     title = 'Каталог'
-#     categories = Category.objects.all()
-#     products = Product.objects.all() if not category_id else Product.objects.filter(category_id=category_id)
-#     per_page = 3
-#     paginator = Paginator(products, per_page)
-#     product_paginator = paginator.page(page_number)
-#     context = {
-#         'title': title,
-#         'products': product_paginator,
-#         'categories': categories
-#     }
-#     return render(request, 'products/products.html', context)
-
 @login_required
 def basket_add(request, product_id):
     product = Product.objects.get(id=product_id)

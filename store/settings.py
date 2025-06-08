@@ -67,6 +67,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'products.context_processors.baskets',
             ],
         },
     },
@@ -139,4 +140,8 @@ LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDICRECT_URL = '/'
 
 # Sending Emails
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_HOST = 'smtp.yandex.com'
+EMAIL_PORT = 465
+EMAIL_HOST_USER = 'a.batsulya91@yandex.ru'
+EMAIL_HOST_PASSWORD = 'mbeefzrfleidyckl'
+EMAIL_USE_SSL = True
