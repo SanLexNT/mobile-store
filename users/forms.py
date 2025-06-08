@@ -1,9 +1,13 @@
 import uuid
 from datetime import timedelta
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, UserChangeForm
-from django.utils.timezone import now
+
 from django import forms
-from .models import User, EmailVerification
+from django.contrib.auth.forms import (AuthenticationForm, UserChangeForm,
+                                       UserCreationForm)
+from django.utils.timezone import now
+
+from .models import EmailVerification, User
+
 
 class UserLoginForm(AuthenticationForm):
     username = forms.CharField(widget=forms.TextInput(attrs={
@@ -29,7 +33,7 @@ class UserRegistrationForm(UserCreationForm):
         'class': 'form-control py-4', 'placeholder': 'Введите пароль'}))
     password2 = forms.CharField(widget=forms.PasswordInput(attrs={
         'class': 'form-control py-4', 'placeholder': 'Подтвердите пароль'}))
-    
+
     def save(self, commit=True):
         user = super().save(commit)
         expiration = now() + timedelta(hours=48)
@@ -53,7 +57,7 @@ class UserProfileForm(UserChangeForm):
         'class': 'form-control py-4', 'readonly': True}))
     email = forms.CharField(widget=forms.EmailInput(attrs={
         'class': 'form-control py-4', 'readonly': True}))
-    
+
     class Meta:
         model = User
         fields = ('first_name', 'last_name', 'image', 'username', 'email')

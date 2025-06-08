@@ -1,9 +1,10 @@
-from django.contrib import admin
-from django.urls import path
 from django.contrib.auth.decorators import login_required
-from .views import UserLoginView, UserRegistrationView, UserProfileView, EmailVerificationView, logout
+from django.urls import path
 
-app_name='users'
+from .views import (EmailVerificationView, UserLoginView, UserProfileView,
+                    UserRegistrationView, logout)
+
+app_name = 'users'
 
 urlpatterns = [
     path('login/', UserLoginView.as_view(), name='login'),

@@ -1,8 +1,10 @@
 from django.contrib import admin
-from .models import User, EmailVerification
+
+from .models import EmailVerification, User
 
 # Register your models here.
 admin.site.register(User)
+
 
 @admin.register(EmailVerification)
 class EmailVerificationAdmin(admin.ModelAdmin):

@@ -1,12 +1,14 @@
 from django.db import models
+
 from users.models import User
 
-# Create your models here.
+
 class Category(models.Model):
     name = models.CharField(max_length=128, unique=True)
 
     def __str__(self):
         return self.name
+
 
 class Product(models.Model):
     image = models.ImageField(upload_to='products_images')
@@ -20,15 +22,15 @@ class Product(models.Model):
 
     def __str__(self):
         return f'{self.name} {self.ram}/{self.rom}'
-    
+
 
 class BasketManager(models.QuerySet):
     def total_sum(self):
         return sum(basket.sum() for basket in self)
-    
+
     def total_quantity(self):
         return sum(basket.quantity for basket in self)
-    
+
 
 class Basket(models.Model):
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
@@ -40,6 +42,6 @@ class Basket(models.Model):
 
     def __str__(self):
         return f'Корзина для {self.user.username} | товар {self.product}'
-    
+
     def sum(self):
         return self.product.price * self.quantity

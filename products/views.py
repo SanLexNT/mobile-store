@@ -1,9 +1,10 @@
-from django.shortcuts import render, HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
-from django.core.paginator import Paginator
+from django.shortcuts import HttpResponseRedirect
 from django.views.generic.base import TemplateView
 from django.views.generic.list import ListView
-from .models import Category, Product, Basket
+
+from .models import Basket, Category, Product
+
 
 class IndexView(TemplateView):
     template_name = 'products/index.html'
@@ -24,12 +25,12 @@ class ProductListView(ListView):
         context['title'] = 'Каталог'
         context['categories'] = Category.objects.all()
         return context
-    
+
     def get_queryset(self):
         queryset = super(ProductListView, self).get_queryset()
         category_id = self.kwargs.get('category_id')
         return queryset.filter(category_id=category_id) if category_id else queryset
-    
+
 
 @login_required
 def basket_add(request, product_id):
@@ -45,9 +46,9 @@ def basket_add(request, product_id):
 
     return HttpResponseRedirect(request.META['HTTP_REFERER'])
 
+
 @login_required
 def basket_remove(request, basket_id):
     basket = Basket.objects.filter(id=basket_id)
     basket.delete()
     return HttpResponseRedirect(request.META['HTTP_REFERER'])
-    
