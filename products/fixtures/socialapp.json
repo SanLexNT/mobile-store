@@ -1,0 +1,1 @@
+[{"model": "socialaccount.socialapp", "pk": 1, "fields": {"provider": "github", "provider_id": "", "name": "GitHub", "client_id": "Ov23lihRxHUnw2Mcj5jv", "secret": "0ffd2fabd2203b35a69d4f5b163f56791dcba47b", "key": "", "settings": {}}}]
