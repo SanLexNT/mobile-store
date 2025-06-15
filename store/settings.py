@@ -162,14 +162,14 @@ AUTH_USER_MODEL = 'users.User'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDICRECT_URL = '/'
 
-# Sending Emails
-# EMAIL_HOST = 'smtp.yandex.com'
-# EMAIL_PORT = 465
-# EMAIL_HOST_USER = 'a.batsulya91@yandex.ru'
-# EMAIL_HOST_PASSWORD = 'mbeefzrfleidyckl'
-# EMAIL_USE_SSL = True
+# Sending Email Verification
+EMAIL_HOST = 'smtp.yandex.com'
+EMAIL_PORT = 465
+EMAIL_HOST_USER = 'a.batsulya91@yandex.ru'
+EMAIL_HOST_PASSWORD = 'mbeefzrfleidyckl'
+EMAIL_USE_SSL = True
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Django OAth
 AUTHENTICATION_BACKENDS = [
@@ -184,3 +184,14 @@ SOCIALACCOUNT_PROVIDERS = {
         ],  
 	}  
 }
+
+# Celery
+
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_TIME_LIMIT = 30 * 60
+CELERY_ACCEPT_CONTENT = ['application/json']
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_TIMEZONE = 'Europe/Moscow'
