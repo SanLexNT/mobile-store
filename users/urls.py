@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.urls import path
 
+
 from .views import (EmailVerificationView, UserLoginView, UserProfileView,
                     UserRegistrationView, logout)
 
@@ -12,4 +13,5 @@ urlpatterns = [
     path('profile/<int:pk>/', login_required(UserProfileView.as_view()), name='profile'),
     path('logout/', logout, name='logout'),
     path('verfity/<str:email>/<uuid:code>/', EmailVerificationView.as_view(), name='email_verification'),
+    
 ]
