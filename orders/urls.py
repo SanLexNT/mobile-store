@@ -6,6 +6,7 @@ app_name = 'orders'
 
 urlpatterns = [
     path('create/', views.CreateOrderView.as_view(), name='order_create'),
+    path('', views.OrderListView.as_view(), name='order_list'),
     path('success/', views.SucceesTemplateView.as_view(), name='create_success'),
     path('cancled/', views.CanceledTemplateView.as_view(), name='create_canceled')
 ]

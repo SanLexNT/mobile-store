@@ -76,3 +76,10 @@ class Basket(models.Model):
 
     def sum(self):
         return self.product.price * self.quantity
+    
+    def to_json(self):
+        return {
+            'product_name': self.product.name,
+            'quantity': self.quantity,
+            'sum': float(self.sum())
+        }

@@ -1,6 +1,7 @@
 import stripe
 
 from django.views.generic.base import TemplateView
+from django.views.generic.list import ListView
 from django.views.generic.edit import CreateView
 from django.conf import settings
 from django.http import HttpResponseRedirect, HttpResponse
@@ -12,6 +13,7 @@ from http import HTTPStatus
 from common.views import TitleMixin
 from products.models import Basket
 from orders.forms import CreateOrderForm
+from orders.models import Order
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -21,10 +23,20 @@ class SucceesTemplateView(TitleMixin, TemplateView):
 
 
 class CanceledTemplateView(TemplateView):
-    template_name = 'orders/cancel.html'
+    template_name = 'orders/cancel.html'   
 
 
-# Create your views here.
+class OrderListView(TitleMixin, ListView):
+    template_name = 'orders/orders.html'
+    title = 'Мои заказы'
+    queryset = Order.objects.all()
+    ordering = ['-id']
+
+    def get_queryset(self):
+        queryset = super(OrderListView, self).get_queryset()
+        return queryset.filter(initiator=self.request.user)
+
+
 class CreateOrderView(TitleMixin, CreateView):
     template_name = 'orders/order_create.html'
     form_class = CreateOrderForm
@@ -54,6 +66,8 @@ def fulfill_checkout(session_id):
         expand=['line_items'],
     )
     order_id = int(checkout_session.metadata.order_id)
+    order = Order.objects.get(id=order_id)
+    order.update_after_payment()
 
 
 @csrf_exempt
