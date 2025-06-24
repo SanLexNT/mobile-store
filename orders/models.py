@@ -1,9 +1,9 @@
 from django.db import models
 
-from users.models import User
 from products.models import Basket
+from users.models import User
 
-# Create your models here.
+
 class Order(models.Model):
     CREATED = 0
     PAID = 1
@@ -28,7 +28,7 @@ class Order(models.Model):
 
     def __str__(self):
         return f'Заказ №{self.id} от {self.created}'
-    
+
     def update_after_payment(self):
         baskets = Basket.objects.filter(user=self.initiator)
         self.status = self.PAID

@@ -1,7 +1,6 @@
 import stripe
-
-from django.db import models
 from django.conf import settings
+from django.db import models
 
 from users.models import User
 
@@ -28,13 +27,13 @@ class Product(models.Model):
 
     def __str__(self):
         return f'{self.name} {self.ram}/{self.rom}'
-    
-    def save(self, force_insert = False, force_update = False, using = None, update_fields = None):
+
+    def save(self):
         if not self.stripe_product_price_id:
             self_product_price = self.create_stripe_product_price()
             self.stripe_product_price_id = self_product_price['id']
-        super().save(force_insert = False, force_update = False, using = None, update_fields = None)
-    
+        super().save()
+
     def create_stripe_product_price(self):
         stripe_product = stripe.Product.create(name=self.name)
         stripe_product_price = stripe.Price.create(
@@ -51,7 +50,7 @@ class BasketManager(models.QuerySet):
 
     def total_quantity(self):
         return sum(basket.quantity for basket in self)
-    
+
     def stripe_products(self):
         line_items = []
         for basket in self:
@@ -76,7 +75,7 @@ class Basket(models.Model):
 
     def sum(self):
         return self.product.price * self.quantity
-    
+
     def to_json(self):
         return {
             'product_name': self.product.name,

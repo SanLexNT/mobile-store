@@ -5,6 +5,7 @@ from django.urls import reverse
 
 from users.models import User
 
+
 class UserRegistrationViewTestCase(TestCase):
     fixtures = ['socialapp.json']
 
