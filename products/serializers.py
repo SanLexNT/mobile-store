@@ -1,8 +1,12 @@
-from rest_framework.serializers import ModelSerializer
+from rest_framework import serializers
 
 from products.models import Product
 
-class ProductSerializer(ModelSerializer):
+class ProductSerializer(serializers.ModelSerializer):
+    category = serializers.SlugRelatedField(
+        slug_field='name',
+        read_only=True
+    )
     class Meta:
         model = Product
-        fields = ('id', 'name', 'processor', 'ram', 'rom', 'batery', 'image', 'price')
+        fields = ('id', 'name', 'processor', 'ram', 'rom', 'batery', 'image', 'price', 'category')

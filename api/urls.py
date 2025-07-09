@@ -1,9 +1,14 @@
-from django.urls import path
+from django.urls import path, include
 
-from api.views import ProductsListAPIView
+from rest_framework import routers
+
+from api.views import ProductsViewSet
 
 app_name = 'api'
 
+router = routers.DefaultRouter()
+router.register(r'products', ProductsViewSet)
+
 urlpatterns = [
-    path('products', ProductsListAPIView.as_view(), name='products'),
+    path('', include(router.urls)),
 ]
