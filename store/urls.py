@@ -6,6 +6,8 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.decorators.cache import cache_page
 
+from rest_framework.authtoken.views import obtain_auth_token
+
 from orders.views import stripe_webhook_view
 from products import views
 
@@ -18,6 +20,7 @@ urlpatterns = [
     path('accounts/', include('allauth.urls')),
     path('webhook/stripe/', stripe_webhook_view, name='stripe_webhook'),
     path('api/v1/', include('api.urls', namespace='api')),
+    path('api-token-auth/', obtain_auth_token),
 ]
 
 if settings.DEBUG:
